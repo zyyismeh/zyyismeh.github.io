@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张宇月 - Go后端开发工程师</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00ADD8', // Go语言蓝色
+                        secondary: '#1E293B',
+                        accent: '#38BDF8',
+                        dark: '#0F172A',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 173, 216, 0.1), 0 10px 10px -5px rgba(0, 173, 216, 0.04);
+            }
+            .skill-bar {
+                height: 8px;
+                border-radius: 4px;
+                background: linear-gradient(90deg, #00ADD8 0%, #38BDF8 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-light antialiased">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full bg-dark/90 backdrop-blur-sm z-50 border-b border-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-primary">张宇月</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="hover:text-primary transition-colors">关于我</a>
+                <a href="#education" class="hover:text-primary transition-colors">教育经历</a>
+                <a href="#experience" class="hover:text-primary transition-colors">实习经历</a>
+                <a href="#projects" class="hover:text-primary transition-colors">项目经历</a>
+                <a href="#skills" class="hover:text-primary transition-colors">技能</a>
+                <a href="#contact" class="hover:text-primary transition-colors">联系我</a>
+            </div>
+            <button id="menuBtn" class="md:hidden text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-secondary border-t border-gray-800">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#about" class="py-2 hover:text-primary transition-colors">关于我</a>
+                <a href="#education" class="py-2 hover:text-primary transition-colors">教育经历</a>
+                <a href="#experience" class="py-2 hover:text-primary transition-colors">实习经历</a>
+                <a href="#projects" class="py-2 hover:text-primary transition-colors">项目经历</a>
+                <a href="#skills" class="py-2 hover:text-primary transition-colors">技能</a>
+                <a href="#contact" class="py-2 hover:text-primary transition-colors">联系我</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-24">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-2/3 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-shadow">
+                        你好，我是<span class="text-primary">张宇月</span>
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl text-gray-300 mb-6">Go后端开发工程师</h2>
+                    <p class="text-lg text-gray-400 mb-8 max-w-2xl">
+                        中山大学智能科学与技术本科 + 香港大学智能工业软件方向硕士复合背景，
+                        拥有重工企业后端实习经验与商用级Go全栈项目落地经验。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-all">
+                            <i class="fa fa-envelope mr-2"></i>联系我
+                        </a>
+                        <a href="https://github.com" target="_blank" class="bg-secondary hover:bg-secondary/90 text-white font-medium py-3 px-6 rounded-lg transition-all">
+                            <i class="fa fa-github mr-2"></i>GitHub
+                        </a>
+                        <a href="#projects" class="border border-primary text-primary hover:bg-primary/10 font-medium py-3 px-6 rounded-lg transition-all">
+                            <i class="fa fa-code mr-2"></i>查看项目
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/3 flex justify-center">
+                    <div class="w-64 h-64 rounded-full bg-gradient-to-br from-primary to-accent p-1">
+                        <div class="w-full h-full rounded-full bg-dark flex items-center justify-center">
+                            <i class="fa fa-code text-8xl text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-16 bg-secondary/50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <span class="border-b-4 border-primary pb-2">关于我</span>
+            </h2>
+            <div class="max-w-3xl mx-auto bg-secondary rounded-xl p-8 card-hover">
+                <p class="text-gray-300 leading-relaxed mb-6">
+                    2027届校招候选人，中山大学智能科学与技术本科+香港大学智能工业软件方向硕士复合背景，
+                    拥有重工企业后端实习经验与商用级Go全栈项目落地经验。
+                </p>
+                <p class="text-gray-300 leading-relaxed mb-6">
+                    熟练掌握Go后端全套技术栈，熟悉数据库调优、中间件异步开发、接口设计全流程，
+                    具备从需求分析到系统落地的完整开发能力。
+                </p>
+                <p class="text-gray-300 leading-relaxed">
+                    逻辑扎实、编码规范，长期坚持刷题巩固算法能力，热衷于后端架构与高性能服务开发，
+                    能够快速适配不同业务场景的开发需求。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育经历 -->
+    <section id="education" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <span class="border-b-4 border-primary pb-2">教育经历</span>
+            </h2>
+            <div class="max-w-4xl mx-auto space-y-8">
+                <!-- 香港大学 -->
+                <div class="bg-secondary rounded-xl p-8 card-hover">
+                    <div class="flex flex-col md:flex-row justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">香港大学</h3>
+                            <p class="text-xl text-gray-300">机械工程(智能工业软件与机器人系统方向) | 硕士</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <i class="fa fa-calendar mr-2"></i>2026.09 - 2027.06
+                        </div>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                        <li>主修高级程序设计、数据库系统、分布式工程计算、软件工程等计算机类课程，深耕后端系统开发技术体系</li>
+                        <li>参与实验室工业机器人管控系统研发项目，负责后端接口开发与数据库设计，积累工业场景系统开发经验</li>
+                    </ul>
+                </div>
+
+                <!-- 中山大学 -->
+                <div class="bg-secondary rounded-xl p-8 card-hover">
+                    <div class="flex flex-col md:flex-row justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">中山大学</h3>
+                            <p class="text-xl text-gray-300">智能科学与技术 | 本科</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <i class="fa fa-calendar mr-2"></i>2022.09 - 2026.06
+                        </div>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                        <li>主修数据结构、计算机网络、操作系统、算法设计、机器学习等核心课程</li>
+                        <li>在校期间系统学习Go/Python开发、MySQL数据库、Linux操作系统，夯实后端开发理论与实践基础</li>
+                        <li>参与校级大学生创新训练项目，负责后端服务开发，项目获评"优秀结项"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实习经历 -->
+    <section id="experience" class="py-16 bg-secondary/50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <span class="border-b-4 border-primary pb-2">实习经历</span>
+            </h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-secondary rounded-xl p-8 card-hover">
+                    <div class="flex flex-col md:flex-row justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">中国铁建重工集团股份有限公司</h3>
+                            <p class="text-xl text-gray-300">后端开发实习生</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <i class="fa fa-calendar mr-2"></i>2025.07 - 2025.09
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm mr-2">Go</span>
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm mr-2">Gin</span>
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm mr-2">MySQL</span>
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm mr-2">Redis</span>
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm">RabbitMQ</span>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                        <li>任职于智能装备研发中心，负责盾构机远程运维平台后端模块开发</li>
+                        <li>使用Gin框架开发设备数据采集、设备状态查询RESTful接口，对接现场工业传感器，完成上百台盾构设备数据接入</li>
+                        <li>参与数据库表结构设计，优化SQL索引，利用Redis缓存高频设备运行数据，接口平均查询耗时缩短32%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目经历 -->
+    <section id="projects" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <span class="border-b-4 border-primary pb-2">项目经历</span>
+            </h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-secondary rounded-xl p-8 card-hover">
+                    <div class="flex flex-col md:flex-row justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">GopherAI - Go语言AI应用服务平台</h3>
+                            <p class="text-xl text-gray-300">项目负责人</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <i class="fa fa-calendar mr-2"></i>2026.03 - 2026.05
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm mr-2">Go</span>
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm mr-2">Gin</span>
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm mr-2">MySQL</span>
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm mr-2">Redis</span>
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm mr-2">RabbitMQ</span>
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm mr-2">Vue.js</span>
+                        <span class="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm">Ollama</span>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                        <li>基于Go实现一站式AI应用服务平台，采用前后端分离架构，集成AI对话、图像识别功能，支持多用户同时访问</li>
+                        <li>依托Gin搭建高性能HTTP服务，优化并发处理逻辑，接口吞吐量提升40%，可支撑每秒500次请求稳定响应</li>
+                        <li>对接Ollama/OpenAI大模型，实现流式对话、动态切换模型等AI交互能力，满足不同场景下的用户使用需求</li>
+                        <li>开发图片上传识别模块，封装第三方识别服务接口，实现图片实时解析反馈，识别准确率达92%</li>
+                        <li>采用JWT实现登录认证与会话管理，MySQL+Redis做数据持久化与热点缓存，使用ORM简化数据库操作</li>
+                        <li>引入RabbitMQ处理异步任务，削峰填谷适配高并发场景；独立使用Vue完成前端页面开发，项目已上线供实验室内部使用</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills" class="py-16 bg-secondary/50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <span class="border-b-4 border-primary pb-2">专业技能</span>
+            </h2>
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 编程语言 -->
+                <div class="bg-secondary rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-primary">
+                        <i class="fa fa-code mr-2"></i>编程语言
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Go</span>
+                                <span>精通</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Python</span>
+                                <span>熟悉</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>C++</span>
+                                <span>了解</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 后端框架 -->
+                <div class="bg-secondary rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-primary">
+                        <i class="fa fa-server mr-2"></i>后端框架
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Gin</span>
+                                <span>精通</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Beego/Iris</span>
+                                <span>了解</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>RESTful API设计</span>
+                                <span>熟练</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据库与缓存 -->
+                <div class="bg-secondary rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-primary">
+                        <i class="fa fa-database mr-2"></i>数据库与缓存
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>MySQL</span>
+                                <span>精通</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Redis</span>
+                                <span>精通</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>索引优化/事务/锁机制</span>
+                                <span>熟练</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 中间件与工具 -->
+                <div class="bg-secondary rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-primary">
+                        <i class="fa fa-cogs mr-2"></i>中间件与工具
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>RabbitMQ/Nginx</span>
+                                <span>熟悉</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Docker/Kafka</span>
+                                <span>了解</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Linux/Git</span>
+                                <span>熟练</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 82%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 前端技术 -->
+                <div class="bg-secondary rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-primary">
+                        <i class="fa fa-desktop mr-2"></i>前端技术
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Vue.js</span>
+                                <span>熟悉</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Element UI</span>
+                                <span>熟悉</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 72%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>HTML/CSS/JavaScript</span>
+                                <span>熟练</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 基础能力 -->
+                <div class="bg-secondary rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-primary">
+                        <i class="fa fa-lightbulb-o mr-2"></i>基础能力
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>HTTP/HTTPS/TCP/IP协议</span>
+                                <span>精通</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>数据结构与算法</span>
+                                <span>熟练</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>LeetCode刷题</span>
+                                <span>300+</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <span class="border-b-4 border-primary pb-2">联系我</span>
+            </h2>
+            <div class="max-w-4xl mx-auto bg-secondary rounded-xl p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6 text-primary">期待与您合作</h3>
+                        <p class="text-gray-300 mb-8">
+                            我正在寻找深圳、广州、杭州地区的Go后端开发工程师岗位，
+                            如果您有合适的机会，欢迎通过以下方式联系我。
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+                                    <i class="fa fa-phone text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400">电话</p>
+                                    <p class="text-lg">130-7609-8779</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+                                    <i class="fa fa-envelope text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400">邮箱</p>
+                                    <p class="text-lg">1756799507@qq.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+                                    <i class="fa fa-map-marker text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400">意向城市</p>
+                                    <p class="text-lg">深圳、广州、杭州</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <div class="bg-dark rounded-lg p-6">
+                            <h4 class="text-xl font-bold mb-4">快速联系</h4>
+                            <a href="mailto:1756799507@qq.com" class="block w-full bg-primary hover:bg-primary/90 text-white text-center font-medium py-3 px-6 rounded-lg transition-all mb-4">
+                                <i class="fa fa-envelope mr-2"></i>发送邮件
+                            </a>
+                            <a href="https://github.com" target="_blank" class="block w-full bg-gray-700 hover:bg-gray-600 text-white text-center font-medium py-3 px-6 rounded-lg transition-all mb-4">
+                                <i class="fa fa-github mr-2"></i>访问GitHub
+                            </a>
+                            <a href="#" class="block w-full border border-primary text-primary hover:bg-primary/10 text-center font-medium py-3 px-6 rounded-lg transition-all">
+                                <i class="fa fa-download mr-2"></i>下载简历PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-secondary py-8 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400 mb-4">
+                © 2026 张宇月. All rights reserved.
+            </p>
+            <div class="flex justify-center space-x-6">
+                <a href="https://github.com" target="_blank" class="text-gray-400 hover:text-primary transition-colors">
+                    <i class="fa fa-github text-2xl"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-primary transition-colors">
+                    <i class="fa fa-linkedin text-2xl"></i>
+                </a>
+                <a href="mailto:1756799507@qq.com" class="text-gray-400 hover:text-primary transition-colors">
+                    <i class="fa fa-envelope text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all opacity-0 invisible">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 点击菜单项关闭移动端菜单
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 返回顶部按钮
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 导航栏滚动效果
+        const nav = document.querySelector('nav');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // 技能条动画
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillBars = entry.target.querySelectorAll('.skill-bar');
+                    skillBars.forEach(bar => {
+                        const width = bar.style.width;
+                        bar.style.width = '0';
+                        setTimeout(() => {
+                            bar.style.transition = 'width 1s ease-in-out';
+                            bar.style.width = width;
+                        }, 100);
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const skillsSection = document.getElementById('skills');
+        observer.observe(skillsSection);
+    </script>
+</body>
+</html>
